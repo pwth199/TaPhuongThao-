@@ -11,7 +11,7 @@
     .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
     .filters button { border: 1px solid #d1d5db; background: #fff; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
     .filters button.active { background: #2563eb; color: #fff; border-color: #2563eb; }
-    .meta { color: #555; font-size: 0.9rem; margin: 6px 0; }
+    .meta { color: #555; font-size: 0.9rem; margin: 6px 0 12px; line-height: 1.7; }
     .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin-top: 12px; }
     figure { margin: 0; background: #f8fafc; padding: 8px; border-radius: 8px; text-align: center; }
     figure img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: zoom-in; }
@@ -26,7 +26,7 @@
   <div class="wrap">
     <header>
       <h1>Tạ Phương Thảo</h1>
-      <p>Sinh viên năm 2 CNTT - Trường Đại học Sư phạm Hà Nội 2</p>
+      <p>19/09/2007</p>
     </header>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
@@ -37,11 +37,9 @@
   <script src="events.js"></script>
   <script>
     const CATS = ["Hoạt động tình nguyện", "Hội Máu Việt Nam", "Dự án đã làm"];
-    const data = [...(window.events || [])].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    let current = "all";
-
     const toTime = (d) => Date.parse(/^\d{4}-\d{2}$/.test(d) ? d + "-01" : d) || 0;
-    data.sort((a, b) => toTime(b.date) - toTime(a.date));
+    const data = [...(window.events || [])].sort((a, b) => toTime(b.date) - toTime(a.date));
+    let current = "all";
 
     function renderFilters() {
       const el = document.getElementById("filters");
@@ -56,7 +54,12 @@
       const items = current === "all" ? data : data.filter(e => e.category === current);
       document.getElementById("list").innerHTML = items.map(e => {
         const imgs = (e.images || []).map(x => typeof x === "string" ? { src: x, caption: "" } : x);
-        const meta = [e.date, e.subtag, e.role, e.location].filter(Boolean).join(" • ");
+        const meta = [
+          e.date ? `<div><strong>Ngày:</strong> ${e.date}</div>` : "",
+          e.subtag ? `<div><strong>Đơn vị:</strong> ${e.subtag}</div>` : "",
+          e.role ? `<div><strong>Vai trò:</strong> ${e.role}</div>` : "",
+          e.location ? `<div><strong>Địa điểm:</strong> ${e.location}</div>` : ""
+        ].filter(Boolean).join("");
         return `
           <article class="card">
             <h3>${e.title || ""}</h3>
