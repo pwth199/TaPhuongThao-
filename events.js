@@ -162,7 +162,7 @@ const events = [
     fbLink: "https://www.facebook.com/share/v/1Wedqi6UF6/?mibextid=wwXIfr",
     images: [
       { src: "images/5xp.jpg", caption: "Buổi sáng 1/8/2026"},
-      { src: "images/5xp26l263.jpg", caption: "Trại sinh 26L263 đã có mặt" },
+      { src: "images/5xpdvh26l263.jpg", caption: "Trại sinh 26L263 đã có mặt" },
       { src: "images/5xptrangtri.jpg", caption: "Cùng nhau trang trí, sáng tạo"},
       { src: "images/5xptruyenthong.jpg", caption: "Phần thi: góc truyền thống Chi hội 26/3"},
       { src: "images/5xptrai.jpg", caption: "Phần thi: dựng trại nhanh"},
