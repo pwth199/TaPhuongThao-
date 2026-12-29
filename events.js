@@ -181,6 +181,38 @@ const events = [
       { src: "images/5xptnvxs.jpg", caption: "Lần cuối nhận TNVXS vì đã đỗ Hội viên tại GHTA 33.4 rùii"},
     ]
   },
+{
+    id: 10 ,
+    date: "2026-10",
+    category: "Hội Máu Việt Nam",
+    subtag: "Chị hội Thanh niên vận động hiến máu 26/3 ",
+    title: "Tuổi Trẻ Tháng 10 - 2026",
+    role: "Chuyên viên - Ban Truyền thông",
+    location: "Viện Huyết Học - Truyền Máu TW",
+    description: "Sẻ chia giọt hồng - Kết nối con tim",
+    ytLink: "https://youtu.be/EQAYUHfFMYQ?si=OKV8EFqDKWia0XNp",
+    webLink: "https://www.facebook.com/share/v/1Wedqi6UF6/?mibextid=wwXIfr",
+    images: [
+      { src: "images/5xp.jpg", caption: "Buổi sáng 1/8/2026"},
+      { src: "images/5xpdvh26l263.jpg", caption: "Trại sinh 26L263 đã có mặt" },
+      { src: "images/5xptrangtri.jpg", caption: "Cùng nhau trang trí, sáng tạo"},
+      { src: "images/5xptruyenthong.jpg", caption: "Phần thi: góc truyền thống Chi hội 26/3"},
+      { src: "images/5xptrai.jpg", caption: "Phần thi: dựng trại nhanh"},
+      { src: "images/5xpcheck.jpg", caption: "tàu hải tặc 26L263"},
+      { src: "images/5xpluatai.jpg", caption: "Mọi người hòa mình cùng nhau hát và nhảy các bài truyền thống Hội quanh lửa trại"},
+      { src: "images/5xp26.jpg", caption: "Trại sinh của 5XP - sáng 2/8/2026" },
+      { src: "images/5xpdongdien.jpg", caption: "nằm ngủ xíuuu"},
+      { src: "images/5xpsemaphore.jpg", caption: "Phần thi: đồng diễn và phất cờ semaphore"},
+      { src: "images/5xptambiet.jpg", caption: "DVH26L263 tạm biệt 5XP"},
+      { src: "images/5xpkiniem.jpg", caption: "Rất nhớ mọi ngườii"},
+      { src: "images/5xpkiyeu.jpg", caption: "2N1D không quá ngắn cũng không quá dài nhưng đã để lại kỉ niệm khó quên khi cùng nhau hoạt động, trò chuyện, tâm sự và ngủ cùng nhau"}, 
+      { src: "images/5xpkma.jpg", caption: "Chị Huyên Và Hà Ngô đã đồng hành cùng Thảo. 3 chị em chung chăn tâm sự với nhau"},
+      { src: "images/5xpkienlua.jpg", caption: "Kiến Lửa tại 5XP"},
+      { src: "images/5xp095.jpg", caption: "Trại sinh mã 5XP095"},
+      { src: "images/5xpvamie.jpg", caption: "Kỉ niệm tại 5XP khép lại mùa hè 2026"},
+      { src: "images/5xptnvxs.jpg", caption: "Lần cuối nhận TNVXS vì đã đỗ Hội viên tại GHTA 33.4 rùii"},
+    ]
+  },
 ];
 
 window.events = events;

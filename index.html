@@ -16,9 +16,9 @@
     figure { margin: 0; background: #f8fafc; padding: 8px; border-radius: 8px; text-align: center; }
     figure img { width: 100%; height: 160px; object-fit: cover; border-radius: 6px; cursor: zoom-in; }
     figcaption { font-size: 0.82rem; color: #4b5563; margin-top: 6px; }
-    .fb-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
-    a.fb { color: #2563eb; text-decoration: none; font-weight: 600; }
-    a.fb:hover { text-decoration: underline; }
+    .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 8px; }
+    a.ext { color: #2563eb; text-decoration: none; font-weight: 600; }
+    a.ext:hover { text-decoration: underline; }
     #box { position: fixed; inset: 0; background: #000c; display: none; align-items: center; justify-content: center; padding: 16px; }
     #box.open { display: flex; }
     #box img { max-width: 100%; max-height: 90vh; border-radius: 10px; }
@@ -28,7 +28,7 @@
   <div class="wrap">
     <header>
       <h1>Tạ Phương Thảo</h1>
-      <p>Hạ Long - Quảng Ninh</p>
+      <p>Sinh viên năm 2 CNTT - Trường Đại học Sư phạm Hà Nội 2</p>
     </header>
     <div class="filters" id="filters"></div>
     <div id="list"></div>
@@ -40,6 +40,7 @@
   <script>
     const CATS = ["Hoạt động tình nguyện", "Hội Máu Việt Nam", "Dự án đã làm"];
     const toTime = (d) => Date.parse(/^\d{4}-\d{2}$/.test(d) ? d + "-01" : d) || 0;
+    const toLinks = (arr, single) => Array.isArray(arr) && arr.length ? arr : (single ? [single] : []);
     const data = [...(window.events || [])].sort((a, b) => toTime(b.date) - toTime(a.date));
     let current = "all";
 
@@ -56,27 +57,29 @@
       const items = current === "all" ? data : data.filter(e => e.category === current);
       document.getElementById("list").innerHTML = items.map(e => {
         const imgs = (e.images || []).map(x => typeof x === "string" ? { src: x, caption: "" } : x);
-        const links = Array.isArray(e.fbLinks) && e.fbLinks.length
-          ? e.fbLinks
-          : (e.fbLink ? [e.fbLink] : []);
+        const fbLinks = toLinks(e.fbLinks, e.fbLink);
+        const ytLinks = toLinks(e.ytLinks, e.ytLink);
+        const webLinks = toLinks(e.webLinks, e.webLink);
+
+        const linkHtml = [
+          ...fbLinks.map((url, i) => `<a class="ext" href="${url}" target="_blank" rel="noopener">Facebook${fbLinks.length > 1 ? ` ${i + 1}` : ""} →</a>`),
+          ...ytLinks.map((url, i) => `<a class="ext" href="${url}" target="_blank" rel="noopener">YouTube${ytLinks.length > 1 ? ` ${i + 1}` : ""} →</a>`),
+          ...webLinks.map((url, i) => `<a class="ext" href="${url}" target="_blank" rel="noopener">Website${webLinks.length > 1 ? ` ${i + 1}` : ""} →</a>`)
+        ].join("");
+
         const meta = [
           e.date ? `<div><strong>Ngày:</strong> ${e.date}</div>` : "",
           e.subtag ? `<div><strong>Đơn vị:</strong> ${e.subtag}</div>` : "",
           e.role ? `<div><strong>Vai trò:</strong> ${e.role}</div>` : "",
           e.location ? `<div><strong>Địa điểm:</strong> ${e.location}</div>` : ""
         ].filter(Boolean).join("");
+
         return `
           <article class="card">
             <h3>${e.title || ""}</h3>
             <div class="meta">${meta}</div>
             <p>${e.description || ""}</p>
-            ${links.length ? `
-              <div class="fb-links">
-                ${links.map((url, idx) =>
-                  `<a class="fb" href="${url}" target="_blank" rel="noopener">Xem bài viết Facebook${links.length > 1 ? ` ${idx + 1}` : ""} →</a>`
-                ).join("")}
-              </div>
-            ` : ""}
+            ${linkHtml ? `<div class="links">${linkHtml}</div>` : ""}
             <div class="gallery">
               ${imgs.map(img => `
                 <figure>
